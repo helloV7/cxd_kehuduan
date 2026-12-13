@@ -58,7 +58,7 @@
         <!--百度地图 key-->
             <meta-data
                 android:name="com.baidu.lbsapi.API_KEY"
-                android:value="YOUR_BAIDU_MAP_API_KEY" />
+                android:value="${BAIDU_MAP_API_KEY}" />
 
         <activity android:name=".view.activity.LoginActivity" android:screenOrientation="portrait" android:label="登录" android:launchMode="singleTask"></activity>
         <activity android:name=".view.activity.WelcomePageActivity" android:screenOrientation="portrait" android:label="城乡递_客户端">
@@ -94,7 +94,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:scheme="YOUR_WEIXIN_APP_ID"/>
+                <data android:scheme="${WEIXIN_APPID}"/>
             </intent-filter>
         </activity>
         <activity
@@ -104,7 +104,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:scheme="YOUR_WEIXIN_APP_ID"/>
+                <data android:scheme="${WEIXIN_APPID}"/>
             </intent-filter>
         </activity>
         <!--百度地图 定位-->

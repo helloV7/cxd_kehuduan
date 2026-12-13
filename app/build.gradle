@@ -1,12 +1,18 @@
 apply plugin: 'com.android.application'
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localProps.load(new FileInputStream(localPropsFile))
+}
+
 android {
     signingConfigs {
         config {
-            keyAlias 'YOUR_KEY_ALIAS'
-            keyPassword 'YOUR_KEY_PASSWORD'
-            storeFile file('cxd_khd.jks')
-            storePassword 'YOUR_STORE_PASSWORD'
+            keyAlias localProps.getProperty('RELEASE_KEY_ALIAS', System.getenv('RELEASE_KEY_ALIAS') ?: 'YOUR_KEY_ALIAS')
+            keyPassword localProps.getProperty('RELEASE_KEY_PASSWORD', System.getenv('RELEASE_KEY_PASSWORD') ?: 'YOUR_KEY_PASSWORD')
+            storeFile file(localProps.getProperty('RELEASE_STORE_FILE', 'cxd_khd.jks'))
+            storePassword localProps.getProperty('RELEASE_STORE_PASSWORD', System.getenv('RELEASE_STORE_PASSWORD') ?: 'YOUR_STORE_PASSWORD')
         }
     }
     compileSdkVersion 25
@@ -22,8 +28,10 @@ android {
 
         manifestPlaceholders = [
                 JPUSH_PKGNAME : applicationId,
-                JPUSH_APPKEY : "YOUR_JPUSH_APPKEY", //JPush上注册的包名对应的appkey.
+                JPUSH_APPKEY : localProps.getProperty('JPUSH_APPKEY', System.getenv('JPUSH_APPKEY') ?: 'YOUR_JPUSH_APPKEY'),
                 JPUSH_CHANNEL : "自定义渠道名称", //用户渠道统计的渠道名称
+                BAIDU_MAP_API_KEY : localProps.getProperty('BAIDU_MAP_API_KEY', System.getenv('BAIDU_MAP_API_KEY') ?: 'YOUR_BAIDU_MAP_API_KEY'),
+                WEIXIN_APPID : localProps.getProperty('WEIXIN_APPID', System.getenv('WEIXIN_APPID') ?: 'YOUR_WEIXIN_APP_ID'),
         ]
     }
     buildTypes {

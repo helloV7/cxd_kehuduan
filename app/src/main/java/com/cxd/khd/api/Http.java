@@ -163,17 +163,19 @@ public class Http {
                 .build().execute(callback);
     }
 
+    private static final String JD_CLOUD_APPKEY = "YOUR_JD_CLOUD_APPKEY";
+
     //获取省列表
     public static void getProvinceList(Context context,BeanCallback callback){
-        OkHttpUtils.get().url("https://way.jd.com/JDCloud/getProvince?appkey=YOUR_JD_CLOUD_APPKEY").build().execute(callback);
+        OkHttpUtils.get().url("https://way.jd.com/JDCloud/getProvince").addParams("appkey",JD_CLOUD_APPKEY).build().execute(callback);
     }
     //获取市列表
     public static void getCityList(Context context,String parentId,BeanCallback callback){
-        OkHttpUtils.get().url("https://way.jd.com/JDCloud/getCity").addParams("parent_id",parentId).addParams("appkey","YOUR_JD_CLOUD_APPKEY").build().execute(callback);
+        OkHttpUtils.get().url("https://way.jd.com/JDCloud/getCity").addParams("parent_id",parentId).addParams("appkey",JD_CLOUD_APPKEY).build().execute(callback);
     }
     //获取区列表
     public static void getCountryList(Context context,String parentId,BeanCallback callback){
-        OkHttpUtils.get().url("https://way.jd.com/JDCloud/getCountry").addParams("parent_id",parentId).addParams("appkey","YOUR_JD_CLOUD_APPKEY").build().execute(callback);
+        OkHttpUtils.get().url("https://way.jd.com/JDCloud/getCountry").addParams("parent_id",parentId).addParams("appkey",JD_CLOUD_APPKEY).build().execute(callback);
     }
 
     //sk 读消息
